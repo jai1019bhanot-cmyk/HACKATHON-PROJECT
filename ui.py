@@ -17,13 +17,13 @@ STATUS = {
 }
 
 CSS_BLOCK = """<style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-html, body, .stApp, [class*="css"] { font-family: 'Manrope', system-ui, sans-serif; }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+html, body, .stApp, [class*="css"] { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .stApp { background: radial-gradient(1100px 560px at 8% -8%, rgba(99,102,241,.30), transparent 60%),
   radial-gradient(900px 520px at 100% 0%, rgba(20,184,166,.16), transparent 55%), #070912; color: #e8eaf6; }
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] { background: transparent; }
-.block-container { padding-top: 1.4rem; max-width: 1240px; }
+.block-container { padding-top: 3.6rem; max-width: 1240px; }
 section[data-testid="stSidebar"] { background: rgba(10,13,28,.85); border-right: 1px solid rgba(255,255,255,.07); }
 .hero { display:flex; align-items:center; gap:16px; margin: 4px 0 18px; }
 .mark { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:24px;
@@ -76,14 +76,35 @@ section[data-testid="stSidebar"] { background: rgba(10,13,28,.85); border-right:
 .stButton > button, .stDownloadButton > button { border-radius:12px; font-weight:700; border:1px solid rgba(255,255,255,.14); }
 .stButton > button[kind="primary"] { background:linear-gradient(135deg,#6366f1,#14b8a6); border:none; color:#fff; }
 .stTextArea textarea { background:rgba(255,255,255,.04); border-radius:12px; font-size:.9rem; }
+
+.hero2 { margin: 4px 0 26px; max-width: 880px; }
+.hero2 .tag { display:inline-flex; align-items:center; gap:8px; padding:6px 13px; border-radius:999px; font-size:.8rem;
+  font-weight:600; color:#c7d2fe; background:rgba(99,102,241,.14); border:1px solid rgba(129,140,248,.35); }
+.hero2 .tag i { width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399; }
+.hero2 h1 { margin:16px 0 12px; font-size:clamp(2.2rem,4.8vw,3.7rem); line-height:1.04; letter-spacing:-.035em;
+  font-weight:800; color:#fff; }
+.hero2 p { margin:0; color:#9aa3c7; font-size:1.06rem; line-height:1.55; max-width:640px; }
+.kpi .v { font-size:2.1rem; }
+.flow { counter-reset: st; }
+.step { counter-increment: st; }
+.step b::before { content: counter(st); display:inline-grid; place-items:center; width:20px; height:20px; margin-right:8px;
+  border-radius:50%; font-size:.72rem; background:rgba(99,102,241,.3); color:#e0e7ff; }
+.step.gate b::before { background:rgba(251,191,36,.3); color:#fde68a; }
+.stTabs [data-baseweb="tab-list"] { gap:4px; padding:4px; width:fit-content; background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08); border-radius:14px; }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+.stTabs [data-baseweb="tab"] { background:transparent; padding:8px 16px; font-weight:600; }
+.stTabs [aria-selected="true"] { background:linear-gradient(135deg,#6366f1,#14b8a6) !important; color:#fff !important; }
+.stButton > button[kind="primary"] { padding:.6rem 1.5rem; font-size:1rem; box-shadow:0 8px 26px rgba(99,102,241,.45); }
 @media (max-width: 760px) { .cols { grid-template-columns:1fr; } .pill { display:none; } }
 </style>"""
 
 
 def hero_html() -> str:
-    return ('<div class="hero"><div class="mark">\U0001F9ED</div><div><h1>TalentOS AI</h1>'
-            '<p>An agent-run recruiting firm. People step in only where judgment is needed.</p></div>'
-            '<div class="pill">Homingo 01 \u00b7 Agents \u00b7 Statement A2</div></div>')
+    return ('<div class="hero2"><span class="tag"><i></i>Homingo Hackathon 01, Agents track, Statement A2</span>'
+            '<h1>Hire the right people without running an agency.</h1>'
+            '<p>TalentOS AI screens every candidate, writes the outreach and books the calls. '
+            'A human partner only decides the edge cases.</p></div>')
 
 
 def kpi_html(label: str, value: str, sub: str) -> str:
